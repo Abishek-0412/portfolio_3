@@ -27,6 +27,20 @@ export default function App() {
     };
   }, []);
 
+  // Font loading, project panels and questions all change the page height, which moves every scroll trigger.
+  useEffect(() => {
+    let timer = 0;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    ro.observe(document.body);
+    return () => {
+      clearTimeout(timer);
+      ro.disconnect();
+    };
+  }, []);
+
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>

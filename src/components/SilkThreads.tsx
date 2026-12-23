@@ -1,13 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { gsap, motionOk } from "../lib/motion";
 import { Silk, type SilkColors } from "../lib/silk";
 
 /** `mid` is the height the threads flow at, 0 (top) to 1 (bottom). `colors` must be a stable reference. */
 export function SilkThreads({ colors, mid }: { colors: SilkColors; mid: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const pausedRef = useRef(false);
-  const [paused, setPaused] = useState(false);
-  const [animated] = useState(motionOk);
 
   useEffect(() => {
     const canvas = ref.current!;
@@ -19,7 +16,7 @@ export function SilkThreads({ colors, mid }: { colors: SilkColors; mid: number }
     const target = { x: -999, y: -999, force: 0 };
 
     const tick = (_: number, delta: number) => {
-      if (!onScreen || pausedRef.current) return;
+      if (!onScreen) return;
       const ease = 1 - Math.exp(-delta / 140);
       silk.time += Math.min(delta, 60) / 1000;
       silk.mouse.x += (target.x - silk.mouse.x) * ease;
@@ -61,21 +58,5 @@ export function SilkThreads({ colors, mid }: { colors: SilkColors; mid: number }
     };
   }, [colors, mid]);
 
-  const toggle = () => {
-    pausedRef.current = !paused;
-    setPaused(!paused);
-  };
-
-  return (
-    <>
-      <canvas ref={ref} className="silk" aria-hidden="true" />
-      {animated && (
-        <button type="button" className="silk-toggle" onClick={toggle} aria-label={paused ? "Play background motion" : "Pause background motion"}>
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            {paused ? <path d="M7 4.5v11l8.5-5.5z" fill="currentColor" /> : <path d="M7 5v10M13 5v10" />}
-          </svg>
-        </button>
-      )}
-    </>
-  );
+  return <canvas ref={ref} className="silk" aria-hidden="true" />;
 }

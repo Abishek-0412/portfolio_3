@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ownProjects, type OwnProject } from "../data";
-import { ScrollTrigger } from "../lib/motion";
 import { ArrowOut } from "./icons";
 
 function Visual({ project }: { project: OwnProject }) {
@@ -21,13 +20,6 @@ function Visual({ project }: { project: OwnProject }) {
 
 export function OwnProjects() {
   const [open, setOpen] = useState(0);
-  const mounted = useRef(false);
-
-  // Panel heights differ, so later scroll positions must be measured again.
-  useEffect(() => {
-    if (mounted.current) ScrollTrigger.refresh();
-    mounted.current = true;
-  }, [open]);
 
   return (
     <section className="own wrap" id="own">
@@ -37,7 +29,7 @@ export function OwnProjects() {
       </header>
       <div className="own-grid">
         {ownProjects.map((p, i) => (
-          <div className="own-item" key={p.name}>
+          <div className="own-item" key={p.name} style={{ "--accent": p.accent } as CSSProperties}>
             <h3>
               <button type="button" aria-expanded={open === i} aria-controls={`own-${i}`} onClick={() => setOpen(i)}>
                 <span className="own-name">{p.name}</span>
@@ -45,21 +37,21 @@ export function OwnProjects() {
               </button>
             </h3>
             <div className="own-panel" id={`own-${i}`} hidden={open !== i}>
-              <Visual project={p} />
-              <div className="own-body">
-                <div>
-                  <p className="own-tagline">{p.tagline}</p>
-                  <p>{p.description}</p>
-                  <p className="own-meta">{p.platform.replaceAll(" · ", ", ")}. {p.tags.join(", ")}.</p>
-                  <div className="own-links">
-                    {p.links.map((l) => (
-                      <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
-                        {l.label}<span className="sr"> for {p.name}, opens in a new tab</span><ArrowOut />
-                      </a>
-                    ))}
-                  </div>
-                </div>
+              <div className="own-text">
+                <p className="own-tagline">{p.tagline}</p>
+                <p>{p.description}</p>
                 <ul>{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+              </div>
+              <div className="own-side">
+                <Visual project={p} />
+                <p className="own-meta"><strong>{p.platform.replaceAll(" · ", ", ")}</strong>{p.tags.join(", ")}</p>
+                <div className="own-links">
+                  {p.links.map((l) => (
+                    <a className="btn" key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                      {l.label}<span className="sr"> for {p.name}, opens in a new tab</span><ArrowOut />
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
