@@ -115,6 +115,28 @@ export type OwnProject = {
 /** Independent projects, separate from company delivery. */
 export const ownProjects: OwnProject[] = [
   {
+    name: "VayalMate",
+    tagline: "A farm guide and shop for South India, in 3D",
+    status: "Live · demo",
+    platform: "Web · responsive",
+    accent: "#9ccc3c",
+    description:
+      "An animated site for farmers in South India. On the home page, 3D crops come apart as you scroll to show what is inside. Behind it is a working guide: which crops to grow together, what each state is known for, how to read a soil report and what to sow this month. The shop runs on sample products and prices.",
+    highlights: [
+      "3D maize, coconut, sunflower and tomato that open layer by layer on scroll",
+      "Library of 34 crops with Tamil names, planting months and spacing",
+      "Companion planting drawn as field rows, based on TNAU guides",
+      "Clickable India map: pick a state for its crops, or a crop for its top states",
+      "Soil lab with a jar test and a soil report reader",
+    ],
+    tags: ["React", "TypeScript", "Three.js", "Tailwind CSS", "Motion", "Vite"],
+    visual: { kind: "image", src: "/image/vayalmate-farm.webp", frame: "screen", alt: "VayalMate home page with panels for crops, soil layers, companion planting and a map of India" },
+    links: [
+      { label: "Visit website", href: "https://vayalmate.netlify.app/" },
+      { label: "View on GitHub", href: "https://github.com/Abishek-0412/vayalmate" },
+    ],
+  },
+  {
     name: "Issuefold",
     tagline: "A fast issue tracker teams run on their own server",
     status: "Live · self-hosted",
